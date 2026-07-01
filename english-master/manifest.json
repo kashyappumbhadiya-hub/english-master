@@ -1,0 +1,37 @@
+{
+  "name": "English Master",
+  "short_name": "EngMaster",
+  "description": "Master English with daily tasks, AI tutoring & gamified learning designed for Gujarati-speaking professionals",
+  "start_url": "./index.html",
+  "scope": "./",
+  "id": "english-master-pwa",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#050A14",
+  "theme_color": "#050A14",
+  "categories": ["education", "productivity"],
+  "lang": "en",
+  "dir": "ltr",
+  "icons": [
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ],
+  "prefer_related_applications": false,
+  "display_override": ["standalone", "window-controls-overlay"]
+}

@@ -1,0 +1,799 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+<title>English Master</title>
+<meta name="description" content="Master English with daily tasks, AI tutoring & gamified learning for Gujarati professionals">
+<meta name="theme-color" content="#050A14">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="English Master">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="msapplication-TileColor" content="#7C3AED">
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" sizes="512x512" href="icon-512.png">
+<link rel="apple-touch-icon" sizes="192x192" href="icon-192.png">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+<link rel="icon" type="image/png" sizes="512x512" href="icon-512.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/react/18.2.0/umd/react.production.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/react-dom/18.2.0/umd/react-dom.production.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/babel-standalone/7.23.5/babel.min.js"></script>
+<style>
+/* ===== RESET & BASE ===== */
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html{scroll-behavior:smooth;height:100%;overflow:hidden}
+body{
+  background:#050A14;
+  color:#F1F5F9;
+  font-family:'Inter',system-ui,-apple-system,BlinkMacSystemFont,sans-serif;
+  overflow:hidden;
+  height:100%;
+  position:fixed;
+  width:100%;
+  -webkit-font-smoothing:antialiased;
+  -moz-osx-font-smoothing:grayscale;
+  overscroll-behavior:none;
+  -webkit-user-select:none;
+  user-select:none;
+}
+textarea,input{-webkit-user-select:text;user-select:text}
+textarea,input,button,select{font-family:inherit}
+::selection{background:rgba(139,92,246,0.4);color:#fff}
+::-webkit-scrollbar{width:3px}
+::-webkit-scrollbar-track{background:transparent}
+::-webkit-scrollbar-thumb{background:rgba(139,92,246,0.3);border-radius:10px}
+
+/* ===== SAFE AREAS (Notch Support) ===== */
+:root{
+  --sat:env(safe-area-inset-top,0px);
+  --sab:env(safe-area-inset-bottom,0px);
+  --sal:env(safe-area-inset-left,0px);
+  --sar:env(safe-area-inset-right,0px);
+}
+
+/* ===== ANIMATED BACKGROUND ===== */
+.bg-canvas{position:fixed;top:0;left:0;width:100%;height:100%;z-index:0;pointer-events:none;background:linear-gradient(160deg,#050A14 0%,#0B1121 30%,#0D0F25 60%,#050A14 100%)}
+.orb{position:absolute;border-radius:50%;filter:blur(80px);opacity:0.2;animation:orbFloat 18s ease-in-out infinite alternate}
+.orb-1{width:280px;height:280px;background:radial-gradient(circle,#7C3AED,transparent 70%);top:-60px;right:-40px;animation-duration:20s}
+.orb-2{width:220px;height:220px;background:radial-gradient(circle,#06B6D4,transparent 70%);bottom:15%;left:-60px;animation-duration:25s;animation-delay:-5s}
+.orb-3{width:160px;height:160px;background:radial-gradient(circle,#EC4899,transparent 70%);top:45%;right:-30px;animation-duration:22s;animation-delay:-10s}
+@keyframes orbFloat{
+  0%{transform:translate(0,0) scale(1)}
+  33%{transform:translate(15px,-25px) scale(1.06)}
+  66%{transform:translate(-12px,20px) scale(0.96)}
+  100%{transform:translate(8px,-15px) scale(1.02)}
+}
+
+/* ===== PARTICLES ===== */
+.particles{position:fixed;top:0;left:0;width:100%;height:100%;z-index:0;pointer-events:none;overflow:hidden}
+.particle{position:absolute;width:2px;height:2px;background:rgba(139,92,246,0.4);border-radius:50%;animation:particleDrift linear infinite}
+@keyframes particleDrift{
+  0%{transform:translateY(100vh) scale(0);opacity:0}
+  10%{opacity:0.6}
+  90%{opacity:0.6}
+  100%{transform:translateY(-10vh) scale(1);opacity:0}
+}
+
+/* ===== KEYFRAMES ===== */
+@keyframes fadeInUp{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
+@keyframes fadeInDown{from{opacity:0;transform:translateY(-16px)}to{opacity:1;transform:translateY(0)}}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+@keyframes scaleIn{from{opacity:0;transform:scale(0.92)}to{opacity:1;transform:scale(1)}}
+@keyframes slideInRight{from{opacity:0;transform:translateX(25px)}to{opacity:1;transform:translateX(0)}}
+@keyframes bounceIn{0%{transform:scale(0.3);opacity:0}50%{transform:scale(1.06)}70%{transform:scale(0.96)}100%{transform:scale(1);opacity:1}}
+@keyframes toastSlide{0%{transform:translateX(-50%) translateY(-20px);opacity:0}8%{transform:translateX(-50%) translateY(0);opacity:1}85%{transform:translateX(-50%) translateY(0);opacity:1}100%{transform:translateX(-50%) translateY(-20px);opacity:0}}
+@keyframes spin{0%{transform:rotate(0deg)}100%{transform:rotate(360deg)}}
+@keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.04)}}
+@keyframes gradientShift{0%{background-position:0% 50%}50%{background-position:100% 50%}100%{background-position:0% 50%}}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}
+@keyframes shimmer{0%{left:-100%}100%{left:100%}}
+@keyframes tabBounce{0%{transform:scale(1)}40%{transform:scale(0.88)}70%{transform:scale(1.05)}100%{transform:scale(1)}}
+@keyframes xpPop{0%{transform:scale(0.5) translateY(10px);opacity:0}60%{transform:scale(1.15) translateY(-3px);opacity:1}100%{transform:scale(1) translateY(0);opacity:1}}
+@keyframes slideUp{from{transform:translateY(100%);opacity:0}to{transform:translateY(0);opacity:1}}
+@keyframes ripple{0%{transform:scale(0);opacity:0.5}100%{transform:scale(4);opacity:0}}
+
+/* ===== INSTALL BANNER ===== */
+.install-banner{
+  position:fixed;bottom:80px;left:50%;transform:translateX(-50%);z-index:9998;
+  background:linear-gradient(135deg,rgba(124,58,237,0.95),rgba(109,40,217,0.95));
+  backdrop-filter:blur(20px);border:1px solid rgba(255,255,255,0.15);
+  border-radius:18px;padding:14px 18px;width:calc(100% - 32px);max-width:480px;
+  box-shadow:0 8px 32px rgba(124,58,237,0.35);
+  animation:slideUp 0.5s cubic-bezier(0.16,1,0.3,1);
+  display:flex;align-items:center;gap:12px;
+}
+
+/* ===== PRESS EFFECT ===== */
+.pressable{transition:transform 0.15s ease}
+.pressable:active{transform:scale(0.96) !important}
+</style>
+</head>
+<body>
+
+<div class="bg-canvas">
+  <div class="orb orb-1"></div>
+  <div class="orb orb-2"></div>
+  <div class="orb orb-3"></div>
+</div>
+<div class="particles" id="particles"></div>
+
+<div id="root"></div>
+
+<script>
+// Particles
+(function(){
+  const c=document.getElementById('particles');
+  for(let i=0;i<18;i++){
+    const p=document.createElement('div');
+    p.className='particle';
+    p.style.left=Math.random()*100+'%';
+    p.style.animationDuration=(14+Math.random()*18)+'s';
+    p.style.animationDelay=(-Math.random()*20)+'s';
+    p.style.width=p.style.height=(1+Math.random()*2)+'px';
+    c.appendChild(p);
+  }
+})();
+
+// Register Service Worker
+if('serviceWorker' in navigator){
+  window.addEventListener('load',()=>{
+    navigator.serviceWorker.register('./sw.js').catch(()=>{});
+  });
+}
+</script>
+
+<script type="text/babel">
+const{useState,useEffect,useRef,useCallback}=React;
+
+/* ===== STORAGE (localStorage with fallback) ===== */
+const store={
+  get:async(k)=>{
+    try{
+      const v=localStorage.getItem('em_'+k);
+      if(v!==null)return JSON.parse(v);
+    }catch(e){console.warn('Storage get error:',e);}
+    return null;
+  },
+  set:async(k,v)=>{
+    try{
+      if(v===null||v===undefined)localStorage.removeItem('em_'+k);
+      else localStorage.setItem('em_'+k,JSON.stringify(v));
+    }catch(e){console.warn('Storage set error:',e);}
+  }
+};
+
+/* ===== CLAUDE API ===== */
+const callClaude=async(msgs,sys="")=>{
+  const r=await fetch("https://api.anthropic.com/v1/messages",{method:"POST",headers:{"Content-Type":"application/json"},
+    body:JSON.stringify({model:"claude-sonnet-4-6",max_tokens:1000,system:sys,messages:msgs})});
+  const d=await r.json();
+  if(d.error)throw new Error(d.error.message);
+  return d.content?.[0]?.text||"";
+};
+
+/* ===== LEVEL SYSTEM ===== */
+const LEVELS=[
+  {id:0,name:"Beginner",emoji:"🌱",minXP:0,maxXP:300,color:"#10B981",gradient:"linear-gradient(135deg,#10B981,#059669)"},
+  {id:1,name:"Elementary",emoji:"📚",minXP:300,maxXP:800,color:"#3B82F6",gradient:"linear-gradient(135deg,#3B82F6,#2563EB)"},
+  {id:2,name:"Intermediate",emoji:"⚡",minXP:800,maxXP:2000,color:"#8B5CF6",gradient:"linear-gradient(135deg,#8B5CF6,#7C3AED)"},
+  {id:3,name:"Upper-Int.",emoji:"🔥",minXP:2000,maxXP:4000,color:"#EC4899",gradient:"linear-gradient(135deg,#EC4899,#DB2777)"},
+  {id:4,name:"Advanced",emoji:"💎",minXP:4000,maxXP:7000,color:"#F59E0B",gradient:"linear-gradient(135deg,#F59E0B,#D97706)"},
+  {id:5,name:"Professional",emoji:"👑",minXP:7000,maxXP:99999,color:"#EF4444",gradient:"linear-gradient(135deg,#EF4444,#DC2626)"},
+];
+const getLevel=(xp=0)=>[...LEVELS].reverse().find(l=>xp>=l.minXP)||LEVELS[0];
+const getLvlPct=(xp=0)=>{const l=getLevel(xp);if(l.id===5)return 100;return Math.min(100,Math.round(((xp-l.minXP)/(l.maxXP-l.minXP))*100));};
+
+/* ===== FALLBACK TASKS ===== */
+const FALLBACK=[
+  {id:"f1",type:"grammar",title:"🔧 Fix the Grammar",instruction:"Correct the mistake in this sentence:",content:"She don't know how to speaks English properly.",hint:"💡 Check: subject-verb agreement + verb form after 'to'",xpReward:20},
+  {id:"f2",type:"vocabulary",title:"📖 Word Power",instruction:"Write a sentence using this word:",content:"COMMUNICATE — to share information or ideas with someone",hint:"💡 Think of a work situation where you communicate",xpReward:20},
+  {id:"f3",type:"translate",title:"🗣️ English Bolo",instruction:"Write this in proper English:",content:"Maro naam Kashyap che. Hu Ahmedabad ma accounting nu kaam karu chu.",hint:"💡 Use: My name is... / I work in...",xpReward:25},
+  {id:"f4",type:"reading",title:"📄 Read & Answer",instruction:"Read and answer:",content:"Rohan works as an accountant in Ahmedabad. Every day he prepares reports and communicates with clients. His manager says clear English helps in business.\n\nQ: What does Rohan do every day?",hint:"💡 Find the answer in the first two sentences",xpReward:15},
+  {id:"f5",type:"writing",title:"✍️ Write It Out",instruction:"Write 2-3 sentences introducing yourself professionally:",content:"Professional self-introduction",hint:"💡 Include: your name, your job, one key skill",xpReward:30},
+];
+
+/* ===== ONBOARDING CONFIG ===== */
+const ONBOARD=[
+  {key:"name",q:"Welcome! What is your name?",sub:"Taru naam shu che?",type:"text",ph:"Type your name...",icon:"👋"},
+  {key:"sent",q:"Write one sentence about your day in English.",sub:"Try your best! e.g. 'I go to office at 9 AM'",type:"text",ph:"Write a sentence...",icon:"✏️"},
+  {key:"goal",q:"Why do you want to learn English?",sub:"Shu mate sikhvu che?",type:"choice",choices:["🎙️ Speak confidently","💼 Professional communication","📖 Read & write better","🚀 All of the above"],icon:"🎯"},
+  {key:"time",q:"How much time can you practice daily?",sub:"Roj ketla time aapi shakaay?",type:"choice",choices:["⏱️ 15 minutes","⏰ 30 minutes","🕐 1 hour","💪 More than 1 hour"],icon:"⏳"},
+  {key:"test",q:'Correct this sentence: "She go to market yesterday."',sub:"Write the corrected sentence:",type:"text",ph:"Type the correct sentence...",icon:"📝"},
+];
+
+/* ====================== */
+/* ===== COMPONENTS ===== */
+/* ====================== */
+
+/* ===== BOTTOM NAV BAR ===== */
+function BottomNav({tab,setTab,mistakeCount}){
+  const tabs=[
+    {id:"home",icon:"🏠",label:"Home"},
+    {id:"tutor",icon:"🤖",label:"Tutor"},
+    {id:"progress",icon:"📊",label:"Progress"},
+    {id:"mistakes",icon:"📝",label:"Mistakes"},
+  ];
+  return(
+    <div style={{
+      position:"fixed",bottom:0,left:0,right:0,zIndex:100,
+      background:"rgba(8,12,24,0.92)",
+      backdropFilter:"blur(25px)",WebkitBackdropFilter:"blur(25px)",
+      borderTop:"1px solid rgba(255,255,255,0.06)",
+      paddingBottom:"max(8px, env(safe-area-inset-bottom))",
+      paddingTop:6,
+      display:"flex",justifyContent:"center",
+      boxShadow:"0 -4px 30px rgba(0,0,0,0.4)"
+    }}>
+      <div style={{display:"flex",gap:0,width:"100%",maxWidth:520,justifyContent:"space-around",padding:"0 8px"}}>
+        {tabs.map(t=>{
+          const active=tab===t.id;
+          return(
+            <button key={t.id} className="pressable" onClick={()=>setTab(t.id)} style={{
+              background:"none",border:"none",color:active?"#C4B5FD":"#475569",
+              display:"flex",flexDirection:"column",alignItems:"center",gap:2,
+              padding:"6px 16px",borderRadius:14,cursor:"pointer",
+              transition:"all 0.3s ease",position:"relative",
+              ...(active?{background:"rgba(139,92,246,0.1)"}:{})
+            }}>
+              {/* Active indicator dot */}
+              {active&&<div style={{position:"absolute",top:-3,width:20,height:3,borderRadius:3,background:"linear-gradient(90deg,#7C3AED,#06B6D4)",boxShadow:"0 0 8px rgba(124,58,237,0.5)"}}/>}
+              <span style={{fontSize:22,transition:"transform 0.2s ease",transform:active?"scale(1.15)":"scale(1)",filter:active?"drop-shadow(0 2px 6px rgba(139,92,246,0.4))":"none"}}>{t.icon}</span>
+              <span style={{fontSize:9,fontWeight:active?700:500,letterSpacing:"0.03em",transition:"all 0.2s ease"}}>{t.label}</span>
+              {/* Mistake badge */}
+              {t.id==="mistakes"&&mistakeCount>0&&(
+                <div style={{position:"absolute",top:2,right:8,width:8,height:8,background:"#EF4444",borderRadius:"50%",border:"2px solid #050A14",animation:"pulse 2s infinite"}}/>
+              )}
+            </button>
+          );
+        })}
+      </div>
+    </div>
+  );
+}
+
+/* ===== INSTALL PROMPT ===== */
+function InstallBanner({onDismiss}){
+  return(
+    <div className="install-banner">
+      <div style={{fontSize:32}}>📲</div>
+      <div style={{flex:1}}>
+        <div style={{fontWeight:700,fontSize:13,marginBottom:2}}>Install English Master</div>
+        <div style={{fontSize:11,opacity:0.8,lineHeight:1.4}}>Home screen par add karo — native app jaevi feel!</div>
+      </div>
+      <button className="pressable" onClick={onDismiss} style={{background:"rgba(255,255,255,0.2)",border:"none",borderRadius:10,padding:"7px 14px",color:"#fff",fontWeight:700,fontSize:12,cursor:"pointer"}}>OK</button>
+    </div>
+  );
+}
+
+/* ===== ONBOARDING ===== */
+function Onboarding({onDone}){
+  const[step,setStep]=useState(0);
+  const[ans,setAns]=useState({});
+  const[text,setText]=useState("");
+  const[ch,setCh]=useState("");
+  const[loading,setLoading]=useState(false);
+  const q=ONBOARD[step];
+
+  const next=async()=>{
+    const val=q.type==="choice"?ch:text.trim();
+    if(!val)return;
+    const na={...ans,[q.key]:val};
+    setAns(na);setText("");setCh("");
+    if(step<ONBOARD.length-1){setStep(s=>s+1);return;}
+    setLoading(true);
+    const ta=(na.test||"").toLowerCase();
+    let xp=50;
+    if(ta.includes("she went"))xp+=150;
+    if((na.sent||"").length>10&&/[a-zA-Z]/.test(na.sent))xp+=80;
+    const prof={name:na.name||"Learner",xp,streak:1,lastLogin:new Date().toDateString(),totalTasksDone:0,goal:na.goal,dailyTime:na.time,joinDate:new Date().toLocaleDateString("en-IN")};
+    await store.set("eng_profile",prof);
+    setLoading(false);onDone(prof);
+  };
+
+  return(
+    <div style={{position:"relative",zIndex:1,minHeight:"100vh",display:"flex",flexDirection:"column",alignItems:"center",justifyContent:"center",padding:"20px 16px",gap:20,paddingTop:"calc(20px + var(--sat))"}}>
+      {/* Logo */}
+      <div style={{textAlign:"center",animation:"fadeInUp 0.6s ease"}}>
+        <div style={{fontSize:56,marginBottom:6,animation:"float 3s ease-in-out infinite",filter:"drop-shadow(0 6px 20px rgba(139,92,246,0.4))"}}>📖</div>
+        <div style={{fontSize:26,fontWeight:900,background:"linear-gradient(135deg,#8B5CF6,#06B6D4,#8B5CF6)",backgroundSize:"200% auto",WebkitBackgroundClip:"text",WebkitTextFillColor:"transparent",animation:"gradientShift 4s ease infinite",letterSpacing:"-0.02em"}}>English Master</div>
+        <div style={{fontSize:11,color:"#475569",marginTop:5,letterSpacing:"0.04em"}}>Taro personal English journey ✨</div>
+      </div>
+
+      {/* Card */}
+      <div style={{width:"100%",maxWidth:400,background:"rgba(255,255,255,0.04)",backdropFilter:"blur(30px)",WebkitBackdropFilter:"blur(30px)",border:"1px solid rgba(255,255,255,0.08)",borderRadius:22,padding:"22px 20px",boxShadow:"0 8px 40px rgba(0,0,0,0.3)",animation:"scaleIn 0.5s ease"}} key={step}>
+        {/* Progress */}
+        <div style={{display:"flex",gap:6,justifyContent:"center",marginBottom:20}}>
+          {ONBOARD.map((_,i)=>(
+            <div key={i} style={{
+              height:6,borderRadius:10,
+              background:i<step?"#7C3AED":i===step?"linear-gradient(90deg,#7C3AED,#06B6D4)":"rgba(255,255,255,0.08)",
+              width:i===step?26:6,
+              transition:"all 0.4s cubic-bezier(0.4,0,0.2,1)",
+              boxShadow:i===step?"0 0 8px rgba(124,58,237,0.4)":"none"
+            }}/>
+          ))}
+        </div>
+        <div style={{fontSize:32,marginBottom:8,animation:"bounceIn 0.5s ease"}}>{q.icon}</div>
+        <div style={{fontSize:16,fontWeight:700,marginBottom:4,lineHeight:1.4}}>{q.q}</div>
+        <div style={{fontSize:12,color:"#A78BFA",marginBottom:16,fontWeight:500}}>{q.sub}</div>
+        {q.type==="text"
+          ?<input style={{width:"100%",background:"rgba(255,255,255,0.04)",border:"1px solid rgba(255,255,255,0.08)",borderRadius:12,color:"#F1F5F9",fontSize:14,padding:"12px 14px",outline:"none",fontFamily:"inherit",marginBottom:8}} value={text} onChange={e=>setText(e.target.value)} onKeyDown={e=>e.key==="Enter"&&next()} placeholder={q.ph} autoFocus/>
+          :q.choices.map((c,ci)=>(
+            <button key={c} className="pressable" style={{width:"100%",background:ch===c?"rgba(124,58,237,0.15)":"rgba(255,255,255,0.03)",border:ch===c?"1px solid rgba(124,58,237,0.35)":"1px solid rgba(255,255,255,0.06)",borderRadius:12,color:ch===c?"#C4B5FD":"#F1F5F9",fontSize:13,padding:"12px 14px",cursor:"pointer",textAlign:"left",marginBottom:6,fontWeight:500,transition:"all 0.2s ease",animation:`fadeInUp 0.3s ease ${ci*0.06}s both`}} onClick={()=>setCh(c)}>
+              {ch===c?"✓ ":""}{c}
+            </button>
+          ))
+        }
+        <button className="pressable" style={{width:"100%",background:"linear-gradient(135deg,#7C3AED,#6D28D9,#5B21B6)",border:"none",borderRadius:12,color:"#fff",fontSize:14,fontWeight:700,padding:"13px 0",cursor:"pointer",marginTop:6,boxShadow:"0 4px 15px rgba(124,58,237,0.3)",opacity:!text.trim()&&!ch||loading?0.35:1}} onClick={next} disabled={loading||(!text.trim()&&!ch)}>
+          {loading?<span style={{display:"flex",alignItems:"center",justifyContent:"center",gap:8}}><span style={{width:16,height:16,border:"2px solid rgba(255,255,255,0.3)",borderTopColor:"#fff",borderRadius:"50%",animation:"spin 0.7s linear infinite",display:"inline-block"}}/>Setting up...</span>:step<ONBOARD.length-1?"Next →":"Start Learning! 🚀"}
+        </button>
+        <div style={{textAlign:"center",marginTop:12,fontSize:11,color:"#334155"}}>{step+1} of {ONBOARD.length}</div>
+      </div>
+    </div>
+  );
+}
+
+/* ===== HOME TAB ===== */
+function HomeTab({tasks,tInp,setTInp,tFb,tCheck,tDone,checkTask,tLoad,doneTasks,xpToday,profile,wotd}){
+  if(tLoad)return(
+    <div style={{textAlign:"center",padding:"50px 16px",animation:"fadeIn 0.5s ease"}}>
+      <div style={{fontSize:40,marginBottom:12,animation:"float 2s ease-in-out infinite"}}>⚡</div>
+      <div style={{fontWeight:700,marginBottom:5,fontSize:15}}>Generating daily tasks...</div>
+      <div style={{fontSize:12,color:"#475569",marginBottom:14}}>Personalizing for your level</div>
+      <div style={{width:28,height:28,border:"3px solid rgba(139,92,246,0.15)",borderTopColor:"#7C3AED",borderRadius:"50%",animation:"spin 0.8s linear infinite",margin:"0 auto"}}/>
+    </div>
+  );
+
+  return(
+    <div>
+      {/* Stats */}
+      <div style={{display:"flex",gap:8,marginBottom:14,animation:"fadeInUp 0.5s ease"}}>
+        {[
+          {val:`${doneTasks}/${tasks.length}`,label:"Tasks Done",color:"#F59E0B"},
+          {val:`+${xpToday}`,label:"XP Today",color:"#8B5CF6"},
+          {val:profile?.streak||0,label:"Streak 🔥",color:"#10B981"},
+        ].map((s,i)=>(
+          <div key={i} style={{flex:1,background:"rgba(255,255,255,0.03)",backdropFilter:"blur(15px)",border:"1px solid rgba(255,255,255,0.06)",borderRadius:16,padding:"13px 8px",textAlign:"center",animation:`fadeInUp 0.4s ease ${i*0.1}s both`}}>
+            <div style={{fontSize:22,fontWeight:900,color:s.color,letterSpacing:"-0.02em"}}>{s.val}</div>
+            <div style={{fontSize:9,color:"#475569",marginTop:3,fontWeight:500,letterSpacing:"0.03em",textTransform:"uppercase"}}>{s.label}</div>
+          </div>
+        ))}
+      </div>
+
+      {/* Word of the Day */}
+      {wotd&&(
+        <div style={{background:"linear-gradient(135deg,rgba(139,92,246,0.06),rgba(6,182,212,0.04))",backdropFilter:"blur(15px)",border:"1px solid rgba(139,92,246,0.12)",borderRadius:18,padding:15,marginBottom:14,animation:"fadeInUp 0.5s ease 0.15s both"}}>
+          <div style={{fontSize:10,fontWeight:800,color:"#7C3AED",textTransform:"uppercase",letterSpacing:"0.08em",marginBottom:5}}>⭐ Word of the Day</div>
+          <div style={{fontSize:19,fontWeight:900,marginBottom:3}}>{wotd.word}</div>
+          <div style={{fontSize:12,color:"#94A3B8",lineHeight:1.6}}>{wotd.definition}</div>
+          {wotd.example&&<div style={{fontSize:12,color:"#A78BFA",marginTop:5,fontStyle:"italic"}}>e.g. "{wotd.example}"</div>}
+        </div>
+      )}
+
+      {/* Tasks */}
+      <div style={{fontSize:11,fontWeight:700,color:"#475569",textTransform:"uppercase",letterSpacing:"0.08em",marginBottom:9}}>📋 Today's Tasks</div>
+      {tasks.map((task,ti)=>{
+        const done=tDone[task.id];const fb=tFb[task.id];const checking=tCheck[task.id];const inp=tInp[task.id]||"";
+        return(
+          <div key={task.id} style={{
+            background:"rgba(255,255,255,0.03)",backdropFilter:"blur(20px)",
+            border:done?"1px solid rgba(16,185,129,0.18)":"1px solid rgba(255,255,255,0.06)",
+            borderRadius:18,padding:16,marginBottom:11,
+            boxShadow:"0 2px 16px rgba(0,0,0,0.12)",
+            animation:`fadeInUp 0.4s ease ${0.08*ti}s both`
+          }}>
+            <div style={{display:"flex",justifyContent:"space-between",alignItems:"center",marginBottom:10}}>
+              <div style={{fontSize:14,fontWeight:700}}>{task.title}</div>
+              <div style={{background:"linear-gradient(135deg,rgba(245,158,11,0.12),rgba(245,158,11,0.04))",border:"1px solid rgba(245,158,11,0.2)",borderRadius:20,padding:"3px 10px",fontSize:11,color:"#F59E0B",fontWeight:800}}>+{task.xpReward} XP</div>
+            </div>
+            {done&&<div style={{display:"inline-flex",alignItems:"center",gap:5,background:"rgba(16,185,129,0.08)",border:"1px solid rgba(16,185,129,0.2)",borderRadius:20,padding:"3px 11px",fontSize:11,color:"#10B981",marginBottom:7,fontWeight:700,animation:"bounceIn 0.5s ease"}}>✅ +{done.xpEarned} XP earned</div>}
+            <div style={{fontSize:12,color:"#64748B",marginBottom:7,lineHeight:1.5}}>{task.instruction}</div>
+            <div style={{background:"rgba(255,255,255,0.04)",borderRadius:12,padding:12,fontSize:13,lineHeight:1.7,marginBottom:9,whiteSpace:"pre-wrap",border:"1px solid rgba(255,255,255,0.04)"}}>{task.content}</div>
+            <div style={{fontSize:12,color:"#A78BFA",marginBottom:9,padding:"6px 10px",background:"rgba(124,58,237,0.05)",borderRadius:10,border:"1px solid rgba(124,58,237,0.08)"}}>{task.hint}</div>
+            {!done?(
+              <>
+                <textarea style={{width:"100%",background:"rgba(255,255,255,0.04)",border:"1px solid rgba(255,255,255,0.07)",borderRadius:12,color:"#F1F5F9",fontSize:13,padding:"11px 13px",resize:"none",outline:"none",fontFamily:"inherit",lineHeight:1.6,minHeight:72}} value={inp} onChange={e=>setTInp(p=>({...p,[task.id]:e.target.value}))} placeholder="Write your answer here..." rows={3}/>
+                <button className="pressable" style={{width:"100%",background:"linear-gradient(135deg,#7C3AED,#6D28D9)",border:"none",borderRadius:12,color:"#fff",fontSize:13,fontWeight:700,padding:"11px 0",cursor:"pointer",marginTop:7,boxShadow:"0 3px 12px rgba(124,58,237,0.3)",opacity:!inp.trim()||checking?0.35:1}} onClick={()=>checkTask(task)} disabled={!inp.trim()||checking}>
+                  {checking?<span style={{display:"flex",alignItems:"center",justifyContent:"center",gap:6}}><span style={{width:14,height:14,border:"2px solid rgba(255,255,255,0.3)",borderTopColor:"#fff",borderRadius:"50%",animation:"spin 0.7s linear infinite",display:"inline-block"}}/>Checking...</span>:"Check My Answer ✓"}
+                </button>
+              </>
+            ):(
+              <div style={{fontSize:12,color:"#64748B",fontStyle:"italic",marginTop:3,padding:"6px 10px",background:"rgba(255,255,255,0.02)",borderRadius:8}}>📝 Your answer: "{inp}"</div>
+            )}
+            {fb&&(
+              <div style={{background:fb.correct===true?"rgba(16,185,129,0.05)":fb.correct===false?"rgba(239,68,68,0.05)":"rgba(139,92,246,0.05)",border:fb.correct===true?"1px solid rgba(16,185,129,0.18)":fb.correct===false?"1px solid rgba(239,68,68,0.18)":"1px solid rgba(139,92,246,0.12)",borderRadius:12,padding:12,marginTop:8,fontSize:13,lineHeight:1.7,animation:"fadeInUp 0.4s ease"}}>
+                <div style={{fontWeight:700,marginBottom:5,fontSize:13}}>{fb.correct===true?"✅ Correct! Great job!":fb.correct===false?"❌ Not quite — let's learn!":"📝 Feedback"}</div>
+                <div style={{lineHeight:1.7}}>{fb.feedback}</div>
+                {fb.corrected&&<div style={{marginTop:7,padding:"7px 10px",background:"rgba(255,255,255,0.03)",borderRadius:8,fontSize:13}}><span style={{color:"#94A3B8",fontSize:12}}>✨ Correct: </span><span style={{fontWeight:700,color:"#10B981"}}>{fb.corrected}</span></div>}
+              </div>
+            )}
+          </div>
+        );
+      })}
+
+      {/* All done celebration */}
+      {doneTasks===tasks.length&&tasks.length>0&&(
+        <div style={{textAlign:"center",padding:22,background:"rgba(139,92,246,0.05)",border:"1px solid rgba(139,92,246,0.12)",borderRadius:18,animation:"bounceIn 0.6s ease"}}>
+          <div style={{fontSize:42,marginBottom:8,animation:"float 3s ease-in-out infinite"}}>🎉</div>
+          <div style={{fontWeight:900,fontSize:17,marginBottom:4}}>All tasks done!</div>
+          <div style={{color:"#64748B",fontSize:12,lineHeight:1.6}}>Come back tomorrow for fresh tasks 🔥</div>
+        </div>
+      )}
+    </div>
+  );
+}
+
+/* ===== TUTOR TAB ===== */
+function TutorTab({msgs,inp,setInp,onSend,loading,chatRef}){
+  const QUICK=["Explain Present Perfect","Will vs Would?","Write a professional email","5 business words","How to say 'kaam thai gayu'?","Active vs Passive?"];
+  return(
+    <div style={{animation:"fadeIn 0.3s ease",display:"flex",flexDirection:"column",height:"100%"}}>
+      <div style={{marginBottom:12,padding:"12px 14px",background:"rgba(139,92,246,0.05)",border:"1px solid rgba(139,92,246,0.1)",borderRadius:16}}>
+        <div style={{fontSize:14,fontWeight:700,marginBottom:3,display:"flex",alignItems:"center",gap:6}}><span style={{fontSize:20}}>🤖</span> Personal English Tutor</div>
+        <div style={{fontSize:11,color:"#64748B"}}>Ask in English or Gujarati — patient mentor mode 📚</div>
+      </div>
+      <div style={{flex:1,display:"flex",flexDirection:"column",minHeight:0}}>
+        <div style={{flex:1,overflowY:"auto",display:"flex",flexDirection:"column",gap:9,paddingBottom:4,WebkitOverflowScrolling:"touch"}} ref={chatRef}>
+          {msgs.map((m,i)=>(
+            <div key={i} style={m.role==="user"
+              ?{alignSelf:"flex-end",background:"linear-gradient(135deg,#7C3AED,#6D28D9)",borderRadius:"16px 16px 4px 16px",padding:"10px 14px",maxWidth:"82%",fontSize:13,lineHeight:1.6,boxShadow:"0 2px 8px rgba(124,58,237,0.2)",animation:"slideInRight 0.3s ease"}
+              :{alignSelf:"flex-start",background:"rgba(255,255,255,0.04)",backdropFilter:"blur(10px)",border:"1px solid rgba(255,255,255,0.06)",borderRadius:"16px 16px 16px 4px",padding:"10px 14px",maxWidth:"88%",fontSize:13,lineHeight:1.7,animation:"fadeInUp 0.3s ease"}
+            }>{m.content}</div>
+          ))}
+          {loading&&(
+            <div style={{alignSelf:"flex-start",background:"rgba(255,255,255,0.04)",border:"1px solid rgba(255,255,255,0.06)",borderRadius:"16px 16px 16px 4px",padding:"10px 14px",display:"flex",alignItems:"center",gap:8,color:"#64748B",fontSize:13}}>
+              <span style={{width:14,height:14,border:"2px solid rgba(139,92,246,0.2)",borderTopColor:"#7C3AED",borderRadius:"50%",animation:"spin 0.7s linear infinite",display:"inline-block"}}/>Thinking...
+            </div>
+          )}
+        </div>
+        <div style={{display:"flex",gap:7,paddingTop:10,borderTop:"1px solid rgba(255,255,255,0.05)",marginTop:6}}>
+          <input style={{flex:1,background:"rgba(255,255,255,0.04)",border:"1px solid rgba(255,255,255,0.07)",borderRadius:14,color:"#F1F5F9",fontSize:13,padding:"10px 14px",outline:"none",fontFamily:"inherit"}} value={inp} onChange={e=>setInp(e.target.value)} onKeyDown={e=>e.key==="Enter"&&!loading&&onSend()} placeholder="Type in English or Gujarati..."/>
+          <button className="pressable" style={{background:"linear-gradient(135deg,#7C3AED,#6D28D9)",border:"none",borderRadius:14,color:"#fff",fontSize:18,width:44,height:44,cursor:"pointer",flexShrink:0,boxShadow:"0 2px 10px rgba(124,58,237,0.3)",display:"flex",alignItems:"center",justifyContent:"center",opacity:loading?0.35:1}} onClick={onSend} disabled={loading}>➤</button>
+        </div>
+      </div>
+      <div style={{display:"flex",flexWrap:"wrap",gap:5,marginTop:10}}>
+        {QUICK.map((p,i)=>(
+          <button key={p} className="pressable" style={{background:"rgba(139,92,246,0.06)",border:"1px solid rgba(139,92,246,0.12)",borderRadius:20,padding:"5px 11px",color:"#A78BFA",fontSize:10,cursor:"pointer",fontWeight:500,animation:`fadeInUp 0.3s ease ${i*0.04}s both`}} onClick={()=>setInp(p)}>{p}</button>
+        ))}
+      </div>
+    </div>
+  );
+}
+
+/* ===== PROGRESS TAB ===== */
+function ProgressTab({profile,level,pct,onReset}){
+  const nxt=LEVELS[Math.min(level.id+1,5)];
+  const need=level.id<5?nxt.minXP-(profile?.xp||0):0;
+  return(
+    <div style={{animation:"fadeIn 0.4s ease"}}>
+      {/* Level Card */}
+      <div style={{background:"rgba(255,255,255,0.03)",backdropFilter:"blur(20px)",border:"1px solid rgba(255,255,255,0.06)",borderRadius:20,padding:22,marginBottom:14,textAlign:"center",boxShadow:"0 4px 20px rgba(0,0,0,0.1)",animation:"scaleIn 0.5s ease"}}>
+        <div style={{fontSize:52,marginBottom:8,animation:"float 3s ease-in-out infinite",filter:"drop-shadow(0 4px 12px rgba(0,0,0,0.3))"}}>{level.emoji}</div>
+        <div style={{fontSize:20,fontWeight:900,color:level.color,marginBottom:4,textShadow:`0 0 20px ${level.color}33`}}>{level.name}</div>
+        <div style={{fontSize:12,color:"#64748B",marginBottom:16}}>{level.id<5?`${need} XP → ${nxt.name} ${nxt.emoji}`:"🎉 Max level!"}</div>
+        <div style={{background:"rgba(255,255,255,0.06)",borderRadius:10,height:8,overflow:"hidden",marginBottom:4}}>
+          <div style={{height:"100%",borderRadius:10,background:level.gradient,width:`${pct}%`,transition:"width 1s ease",position:"relative"}}>
+            <div style={{position:"absolute",top:0,left:0,right:0,height:"50%",background:"linear-gradient(to bottom,rgba(255,255,255,0.25),transparent)",borderRadius:"10px 10px 0 0"}}/>
+          </div>
+        </div>
+        <div style={{fontSize:10,color:"#475569",textAlign:"right",fontWeight:600}}>{pct}%</div>
+      </div>
+
+      {/* Stats */}
+      <div style={{display:"flex",gap:8,marginBottom:14}}>
+        {[
+          {val:profile?.xp||0,label:"Total XP",color:"#F59E0B"},
+          {val:profile?.streak||0,label:"Streak",color:"#10B981"},
+          {val:profile?.totalTasksDone||0,label:"Tasks",color:"#8B5CF6"},
+        ].map((s,i)=>(
+          <div key={i} style={{flex:1,background:"rgba(255,255,255,0.03)",border:"1px solid rgba(255,255,255,0.05)",borderRadius:16,padding:"13px 8px",textAlign:"center",animation:`fadeInUp 0.4s ease ${i*0.1}s both`}}>
+            <div style={{fontSize:22,fontWeight:900,color:s.color}}>{s.val}</div>
+            <div style={{fontSize:9,color:"#475569",marginTop:3,fontWeight:500,textTransform:"uppercase",letterSpacing:"0.04em"}}>{s.label}</div>
+          </div>
+        ))}
+      </div>
+
+      {/* Profile */}
+      <div style={{background:"rgba(255,255,255,0.03)",border:"1px solid rgba(255,255,255,0.06)",borderRadius:18,padding:16,marginBottom:14,animation:"fadeInUp 0.4s ease 0.2s both"}}>
+        <div style={{fontSize:13,fontWeight:700,marginBottom:12}}>👤 Profile</div>
+        {[["Name",profile?.name],["Goal",profile?.goal],["Daily",profile?.dailyTime],["Joined",profile?.joinDate]].map(([l,v])=>(
+          <div key={l} style={{display:"flex",justifyContent:"space-between",fontSize:13,marginBottom:7,padding:"5px 0",borderBottom:"1px solid rgba(255,255,255,0.03)"}}>
+            <span style={{color:"#64748B"}}>{l}</span><span style={{fontWeight:600}}>{v||"—"}</span>
+          </div>
+        ))}
+      </div>
+
+      {/* Roadmap */}
+      <div style={{fontSize:11,fontWeight:700,color:"#475569",textTransform:"uppercase",letterSpacing:"0.08em",marginBottom:9}}>🗺️ Roadmap</div>
+      {LEVELS.map((l,li)=>{
+        const isCur=l.id===level.id;const isDone=(profile?.xp||0)>=l.maxXP&&l.id<5;
+        return(
+          <div key={l.id} style={{
+            display:"flex",alignItems:"center",gap:12,
+            background:isCur?"rgba(139,92,246,0.07)":"rgba(255,255,255,0.02)",
+            border:isCur?"1px solid rgba(139,92,246,0.2)":"1px solid rgba(255,255,255,0.04)",
+            borderRadius:14,padding:"11px 14px",marginBottom:6,
+            animation:`fadeInUp 0.3s ease ${li*0.06}s both`
+          }}>
+            <div style={{fontSize:20}}>{isDone?"✅":isCur?l.emoji:"🔒"}</div>
+            <div style={{flex:1}}>
+              <div style={{fontSize:13,fontWeight:600,color:isCur?l.color:isDone?"#10B981":"#475569"}}>{l.name}</div>
+              <div style={{fontSize:10,color:"#334155"}}>{l.minXP}–{l.id<5?l.maxXP:"∞"} XP</div>
+            </div>
+            {isCur&&<div style={{fontSize:9,color:"#8B5CF6",fontWeight:800,background:"rgba(139,92,246,0.1)",padding:"3px 8px",borderRadius:16,animation:"pulse 2s infinite"}}>HERE</div>}
+          </div>
+        );
+      })}
+      <button className="pressable" style={{width:"100%",marginTop:20,background:"rgba(239,68,68,0.06)",border:"1px solid rgba(239,68,68,0.12)",borderRadius:12,color:"#FCA5A5",fontSize:13,fontWeight:600,padding:"11px 0",cursor:"pointer"}} onClick={onReset}>🔄 Reset Progress</button>
+    </div>
+  );
+}
+
+/* ===== MISTAKES TAB ===== */
+function MistakesTab({mistakes}){
+  if(!mistakes?.length)return(
+    <div style={{textAlign:"center",padding:"40px 16px",color:"#334155",animation:"fadeIn 0.5s ease"}}>
+      <div style={{fontSize:44,marginBottom:10,animation:"float 3s ease-in-out infinite"}}>✨</div>
+      <div style={{fontWeight:800,marginBottom:6,fontSize:16,color:"#F1F5F9"}}>No mistakes yet!</div>
+      <div style={{fontSize:12,lineHeight:1.6}}>Complete tasks — mistakes appear here for review.</div>
+    </div>
+  );
+  return(
+    <div style={{animation:"fadeIn 0.4s ease"}}>
+      <div style={{fontSize:12,color:"#64748B",marginBottom:12,padding:"10px 12px",background:"rgba(139,92,246,0.04)",borderRadius:12,border:"1px solid rgba(139,92,246,0.06)",lineHeight:1.5}}>📚 Review regularly — this is where real learning happens!</div>
+      {mistakes.map((m,mi)=>(
+        <div key={m.id} style={{background:"rgba(239,68,68,0.03)",border:"1px solid rgba(239,68,68,0.1)",borderRadius:16,padding:13,marginBottom:8,animation:`fadeInUp 0.3s ease ${mi*0.05}s both`}}>
+          <div style={{fontSize:10,color:"#64748B",marginBottom:4}}>📅 {m.date} · {m.taskTitle}</div>
+          <div style={{fontSize:13,color:"#FCA5A5",marginBottom:3}}>❌ <span style={{textDecoration:"line-through",opacity:0.7}}>{m.error}</span></div>
+          <div style={{fontSize:13,color:"#6EE7B7",marginBottom:3}}>✅ {m.correction}</div>
+          {m.rule&&<div style={{fontSize:11,color:"#A78BFA",marginTop:6,padding:"5px 9px",background:"rgba(139,92,246,0.06)",borderRadius:7,border:"1px solid rgba(139,92,246,0.08)"}}>📖 {m.rule}</div>}
+        </div>
+      ))}
+    </div>
+  );
+}
+
+/* ===== MAIN APP ===== */
+function App(){
+  const[profile,setProfile]=useState(null);
+  const[tab,setTab]=useState("home");
+  const[loading,setLoading]=useState(true);
+  const[showOB,setShowOB]=useState(false);
+  const[tasks,setTasks]=useState([]);
+  const[tInp,setTInp]=useState({});
+  const[tFb,setTFb]=useState({});
+  const[tCheck,setTCheck]=useState({});
+  const[tDone,setTDone]=useState({});
+  const[tLoad,setTLoad]=useState(false);
+  const[wotd,setWotd]=useState(null);
+  const[tutorMsgs,setTutorMsgs]=useState([{role:"assistant",content:"Kem cho! 👋 Hu taro personal English tutor chu.\n\nKoi pan vaat pucho — English ya Gujarati maathi. Grammar, vocabulary, professional English — badhu sikhadshu saathe! 🚀\n\nShu sikhvu che aaje?"}]);
+  const[tutorInp,setTutorInp]=useState("");
+  const[tutorLoad,setTutorLoad]=useState(false);
+  const[mistakes,setMistakes]=useState([]);
+  const[toast,setToast]=useState(null);
+  const[showInstall,setShowInstall]=useState(false);
+  const chatRef=useRef(null);
+  const deferredPrompt=useRef(null);
+
+  useEffect(()=>{
+    initApp();
+    // Listen for PWA install prompt
+    window.addEventListener('beforeinstallprompt',e=>{
+      e.preventDefault();
+      deferredPrompt.current=e;
+      const dismissed=localStorage.getItem('em_install_dismissed');
+      if(!dismissed)setShowInstall(true);
+    });
+  },[]);
+
+  useEffect(()=>{if(chatRef.current)chatRef.current.scrollTop=chatRef.current.scrollHeight;},[tutorMsgs]);
+
+  const showToast=(msg,color="#7C3AED")=>{setToast({msg,color});setTimeout(()=>setToast(null),3500);};
+
+  const handleInstall=async()=>{
+    if(deferredPrompt.current){
+      deferredPrompt.current.prompt();
+      await deferredPrompt.current.userChoice;
+    }
+    localStorage.setItem('em_install_dismissed','1');
+    setShowInstall(false);
+  };
+
+  const initApp=async()=>{
+    const prof=await store.get("eng_profile");
+    if(!prof){setShowOB(true);setLoading(false);return;}
+    const today=new Date().toDateString();
+    const yesterday=new Date(Date.now()-86400000).toDateString();
+    let up={...prof};
+    if(prof.lastLogin!==today){
+      up.streak=prof.lastLogin===yesterday?(prof.streak||0)+1:1;
+      if(up.streak>1&&prof.lastLogin===yesterday)setTimeout(()=>showToast(`🔥 ${up.streak} day streak!`,"#F59E0B"),800);
+      up.lastLogin=today;
+      await store.set("eng_profile",up);
+    }
+    setProfile(up);
+    const st=await store.get("eng_daily_tasks");
+    if(st?.date===today){setTasks(st.tasks);setTDone(st.done||{});}
+    else genTasks(up);
+    const sw=await store.get("eng_wotd");
+    if(sw?.date===today)setWotd(sw.data);else genWotd(up);
+    const sm=await store.get("eng_mistakes");
+    if(sm)setMistakes(sm);
+    const stut=await store.get("eng_tutor_today");
+    if(stut?.date===today&&stut.messages?.length>1)setTutorMsgs(stut.messages);
+    setLoading(false);
+  };
+
+  const genWotd=async(prof)=>{
+    try{
+      const lvl=getLevel(prof.xp);
+      const r=await callClaude([{role:"user",content:`Generate 1 English word for a ${lvl.name} level Gujarati Indian professional. Return ONLY JSON (no extra text): {"word":"WORD","definition":"simple definition","example":"example in Indian professional context"}`}]);
+      const d=JSON.parse(r.replace(/```json\n?|```/g,'').trim());
+      await store.set("eng_wotd",{date:new Date().toDateString(),data:d});
+      setWotd(d);
+    }catch{}
+  };
+
+  const genTasks=async(prof)=>{
+    setTLoad(true);
+    const lvl=getLevel(prof.xp);
+    try{
+      const r=await callClaude([{role:"user",content:`Generate exactly 5 English practice tasks for a Gujarati-speaking Indian professional (accountant/CA work) at ${lvl.name} level (${prof.xp} XP).
+
+Mix: 1 grammar correction, 1 vocabulary usage, 1 Gujarati-to-English translation, 1 reading comprehension (2-3 sentences with a question), 1 writing practice.
+
+${lvl.name} difficulty: Beginner=simple present/past, Elementary=basic professional phrases, Intermediate=business vocabulary+mixed tenses, Upper-Int=idioms+formal writing, Advanced=nuanced language.
+
+Return ONLY valid JSON array, no other text:
+[{"id":"t1","type":"grammar","title":"🔧 Fix the Grammar","instruction":"...","content":"...","hint":"💡 ...","xpReward":20},{"id":"t2","type":"vocabulary","title":"📖 Word Power","instruction":"...","content":"...","hint":"💡 ...","xpReward":20},{"id":"t3","type":"translate","title":"🗣️ English Bolo","instruction":"...","content":"...","hint":"💡 ...","xpReward":25},{"id":"t4","type":"reading","title":"📄 Read & Answer","instruction":"...","content":"passage\\n\\nQ: question","hint":"💡 ...","xpReward":15},{"id":"t5","type":"writing","title":"✍️ Write It Out","instruction":"...","content":"...","hint":"💡 ...","xpReward":30}]
+
+Make it realistic for Indian professional life (offices, clients, GST, banking, emails, meetings).`}]);
+      const ts=JSON.parse(r.replace(/```json\n?|```/g,'').trim());
+      await store.set("eng_daily_tasks",{date:new Date().toDateString(),tasks:ts,done:{}});
+      setTasks(ts);setTDone({});
+    }catch{
+      await store.set("eng_daily_tasks",{date:new Date().toDateString(),tasks:FALLBACK,done:{}});
+      setTasks(FALLBACK);
+    }
+    setTLoad(false);
+  };
+
+  const checkTask=async(task)=>{
+    const ans=(tInp[task.id]||"").trim();if(!ans)return;
+    setTCheck(p=>({...p,[task.id]:true}));
+    try{
+      const r=await callClaude([{role:"user",content:`Evaluate this Gujarati student's English answer. Be warm but accurate.
+Task type: ${task.type}
+Task: ${task.instruction}
+Content: ${task.content}
+Student's answer: "${ans}"
+Return ONLY valid JSON: {"correct":true,"score":85,"feedback":"2-3 encouraging+specific sentences","corrected":"ideal correct version of their answer","mistake":null}
+OR if mistake: {"correct":false,"score":40,"feedback":"...","corrected":"...","mistake":{"error":"what they wrote wrong","correction":"correct version","rule":"the grammar/vocabulary rule they need to learn"}}`}]);
+      const res=JSON.parse(r.replace(/```json\n?|```/g,'').trim());
+      setTFb(p=>({...p,[task.id]:res}));
+      if(!tDone[task.id]){
+        const xpE=res.correct?task.xpReward:Math.max(5,Math.round(task.xpReward*0.3));
+        const prof=await store.get("eng_profile");
+        if(prof){prof.xp=(prof.xp||0)+xpE;prof.totalTasksDone=(prof.totalTasksDone||0)+1;await store.set("eng_profile",prof);setProfile({...prof});}
+        const nd={...tDone,[task.id]:{xpEarned:xpE,score:res.score}};
+        setTDone(nd);
+        const st=await store.get("eng_daily_tasks");
+        if(st){st.done=nd;await store.set("eng_daily_tasks",st);}
+        if(res.mistake){
+          const nm={id:Date.now(),date:new Date().toLocaleDateString("en-IN"),taskTitle:task.title,...res.mistake};
+          const um=[nm,...mistakes].slice(0,80);setMistakes(um);await store.set("eng_mistakes",um);
+        }
+        showToast(`+${xpE} XP! ${res.correct?"🎉 Excellent!":"💪 Keep going!"}`,res.correct?"#10B981":"#8B5CF6");
+      }
+    }catch{
+      setTFb(p=>({...p,[task.id]:{correct:null,feedback:"Couldn't check right now. Your effort matters! ✨",corrected:""}}));
+    }
+    setTCheck(p=>({...p,[task.id]:false}));
+  };
+
+  const sendTutor=async()=>{
+    if(!tutorInp.trim()||tutorLoad)return;
+    const um={role:"user",content:tutorInp};
+    const nm=[...tutorMsgs,um];
+    setTutorMsgs(nm);setTutorInp("");setTutorLoad(true);
+    try{
+      const lvl=getLevel(profile?.xp||0);
+      const r=await callClaude(nm.slice(-14),`You are an expert English teacher for ${profile?.name||"the student"}, a Gujarati-speaking accountant/CA professional in Ahmedabad, India. They are at ${lvl.name} English level.
+Rules: 1) Explain clearly with simple language. 2) Occasionally use Gujarati words to bridge understanding (e.g., "aa tense ne Past Perfect kahevay"). 3) Immediately and gently correct grammar errors in their messages — say "Small correction: [wrong] → [correct], because [rule]". 4) Give examples from Indian professional life (CA office, GST, clients, emails, banking, meetings). 5) Be warm, patient, encouraging — like a good mentor. 6) For grammar: State Rule → Give Example → Ask them to try. 7) Keep replies under 180 words unless complex grammar needed. 8) If they ask in Gujarati, answer in English with Gujarati explanation in brackets. 9) Sometimes end with a small mini-exercise or practice challenge.`);
+      const bm={role:"assistant",content:r};
+      const up=[...nm,bm];
+      setTutorMsgs(up);
+      await store.set("eng_tutor_today",{date:new Date().toDateString(),messages:up});
+    }catch{setTutorMsgs(p=>[...p,{role:"assistant",content:"Sorry, couldn't respond right now. Try again! 🙏"}]);}
+    setTutorLoad(false);
+  };
+
+  const reset=async()=>{
+    if(!confirm("Reset all progress? This cannot be undone."))return;
+    for(const k of["eng_profile","eng_daily_tasks","eng_mistakes","eng_tutor_today","eng_wotd"])await store.set(k,null);
+    setProfile(null);setShowOB(true);setTasks([]);setTDone({});setMistakes([]);
+    setTutorMsgs([{role:"assistant",content:"Fresh start! 👋 Let's begin again! 🚀"}]);
+  };
+
+  /* --- LOADING --- */
+  if(loading)return(
+    <div style={{position:"relative",zIndex:1,display:"flex",flexDirection:"column",alignItems:"center",justifyContent:"center",minHeight:"100vh",gap:14,animation:"fadeIn 0.6s ease"}}>
+      <div style={{fontSize:60,animation:"float 3s ease-in-out infinite",filter:"drop-shadow(0 8px 24px rgba(139,92,246,0.4))"}}>📖</div>
+      <div style={{fontSize:28,fontWeight:900,background:"linear-gradient(135deg,#8B5CF6,#06B6D4,#8B5CF6)",backgroundSize:"200% auto",WebkitBackgroundClip:"text",WebkitTextFillColor:"transparent",animation:"gradientShift 4s ease infinite"}}>English Master</div>
+      <div style={{fontSize:12,color:"#475569"}}>Loading...</div>
+      <div style={{width:28,height:28,border:"3px solid rgba(139,92,246,0.15)",borderTopColor:"#7C3AED",borderRadius:"50%",animation:"spin 0.8s linear infinite",marginTop:4}}/>
+    </div>
+  );
+
+  /* --- ONBOARDING --- */
+  if(showOB)return<Onboarding onDone={prof=>{setProfile(prof);setShowOB(false);genTasks(prof);genWotd(prof);}}/>;
+  if(!profile)return null;
+
+  const lvl=getLevel(profile.xp);
+  const pct=getLvlPct(profile.xp);
+  const doneTasks=Object.keys(tDone).length;
+  const xpToday=Object.values(tDone).reduce((s,t)=>s+(t?.xpEarned||0),0);
+
+  /* --- MAIN UI --- */
+  return(
+    <div style={{position:"relative",zIndex:1,height:"100vh",display:"flex",flexDirection:"column",maxWidth:520,margin:"0 auto",overflow:"hidden"}}>
+      {/* Toast */}
+      {toast&&(
+        <div style={{position:"fixed",top:14,left:"50%",transform:"translateX(-50%)",borderRadius:24,padding:"10px 18px",fontSize:13,fontWeight:700,color:"#fff",zIndex:9999,whiteSpace:"nowrap",boxShadow:"0 8px 30px rgba(0,0,0,0.4)",backdropFilter:"blur(10px)",animation:"toastSlide 3.5s ease forwards",background:`linear-gradient(135deg,${toast.color},${toast.color}CC)`}}>
+          {toast.msg}
+        </div>
+      )}
+
+      {/* Install Banner */}
+      {showInstall&&<InstallBanner onDismiss={handleInstall}/>}
+
+      {/* Header */}
+      <div style={{padding:"calc(14px + var(--sat)) 16px 0",display:"flex",justifyContent:"space-between",alignItems:"flex-start",flexShrink:0,animation:"fadeInDown 0.4s ease"}}>
+        <div>
+          <div style={{fontSize:20,fontWeight:800,letterSpacing:"-0.02em"}}>Hey, {profile.name?.split(" ")[0]} 👋</div>
+          <div style={{fontSize:12,marginTop:3,display:"flex",alignItems:"center",gap:6}}>
+            <span style={{color:lvl.color,fontWeight:600}}>{lvl.emoji} {lvl.name}</span>
+            <span style={{color:"rgba(255,255,255,0.12)"}}>·</span>
+            <span style={{color:"#64748B",fontWeight:500}}>{profile.xp} XP</span>
+          </div>
+        </div>
+        <div style={{background:"rgba(245,158,11,0.1)",backdropFilter:"blur(10px)",border:"1px solid rgba(245,158,11,0.18)",borderRadius:24,padding:"5px 13px",fontSize:13,fontWeight:800,color:"#F59E0B",animation:"bounceIn 0.6s ease",boxShadow:"0 2px 10px rgba(245,158,11,0.12)"}}>🔥 {profile.streak||0}</div>
+      </div>
+
+      {/* XP Bar */}
+      <div style={{padding:"10px 16px 0",flexShrink:0}}>
+        <div style={{height:5,borderRadius:10,background:"rgba(255,255,255,0.05)",overflow:"hidden"}}>
+          <div style={{height:"100%",borderRadius:10,background:lvl.gradient,width:`${pct}%`,transition:"width 1s ease",position:"relative"}}>
+            <div style={{position:"absolute",top:0,left:0,right:0,height:"50%",background:"linear-gradient(to bottom,rgba(255,255,255,0.25),transparent)",borderRadius:"10px 10px 0 0"}}/>
+          </div>
+        </div>
+        <div style={{fontSize:10,color:"#475569",marginTop:3,textAlign:"right",fontWeight:500}}>{pct}% → {LEVELS[Math.min(lvl.id+1,5)].name}</div>
+      </div>
+
+      {/* Scrollable Content Area */}
+      <div style={{
+        flex:1,overflow:"auto",padding:"12px 14px",
+        paddingBottom:80, /* space for bottom nav */
+        WebkitOverflowScrolling:"touch",
+        overscrollBehavior:"contain"
+      }}>
+        {tab==="home"&&<HomeTab tasks={tasks} tInp={tInp} setTInp={setTInp} tFb={tFb} tCheck={tCheck} tDone={tDone} checkTask={checkTask} tLoad={tLoad} doneTasks={doneTasks} xpToday={xpToday} profile={profile} wotd={wotd}/>}
+        {tab==="tutor"&&<TutorTab msgs={tutorMsgs} inp={tutorInp} setInp={setTutorInp} onSend={sendTutor} loading={tutorLoad} chatRef={chatRef}/>}
+        {tab==="progress"&&<ProgressTab profile={profile} level={lvl} pct={pct} onReset={reset}/>}
+        {tab==="mistakes"&&<MistakesTab mistakes={mistakes}/>}
+      </div>
+
+      {/* Bottom Navigation */}
+      <BottomNav tab={tab} setTab={setTab} mistakeCount={mistakes.length}/>
+    </div>
+  );
+}
+
+ReactDOM.createRoot(document.getElementById('root')).render(<App/>);
+</script>
+</body>
+</html>

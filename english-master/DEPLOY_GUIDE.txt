@@ -1,0 +1,56 @@
+# 🚀 English Master — Free Hosting par Deploy karo
+# GitHub Pages par FREE host karva mate aa steps follow karo.
+
+# ============================================
+# STEP 1: GitHub account banavvo (free)
+# ============================================
+# 1. https://github.com par jao
+# 2. "Sign up" karo (free che)
+
+# ============================================
+# STEP 2: New repository banavvo
+# ============================================
+# 1. GitHub par "+" icon click karo → "New repository"
+# 2. Name: english-master
+# 3. Public select karo
+# 4. "Create repository" click karo
+
+# ============================================
+# STEP 3: Files upload karo
+# ============================================
+# 1. Repository page par "uploading an existing file" click karo
+# 2. Aa badhi files drag-and-drop karo:
+#    - index.html
+#    - manifest.json
+#    - sw.js
+#    - icon-192.png
+#    - icon-512.png
+# 3. "Commit changes" click karo
+
+# ============================================
+# STEP 4: GitHub Pages enable karo
+# ============================================
+# 1. Repository ni "Settings" tab par jao
+# 2. Left side ma "Pages" click karo
+# 3. Source ma "Deploy from a branch" select karo
+# 4. Branch: "main" select karo, folder: "/ (root)"
+# 5. "Save" click karo
+
+# ============================================
+# STEP 5: 🎉 Tamari app live che!
+# ============================================
+# 2-3 minute pachi tamari app aa URL par live thay jashe:
+# https://TARU-USERNAME.github.io/english-master/
+#
+# Aa URL phone na browser ma kholo
+# → "Add to Home Screen" tap karo
+# → 📱 Native app jaevi feel aavse!
+
+# ============================================
+# BONUS: Netlify par deploy (easiest!)
+# ============================================
+# 1. https://app.netlify.com par jao
+# 2. "Add new site" → "Deploy manually"  
+# 3. english-master folder drag-and-drop karo
+# 4. 30 second ma live! Free HTTPS aave!
+# 5. Phone ma URL kholo → "Add to Home Screen"!
